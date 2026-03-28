@@ -416,6 +416,8 @@ bool IPlugAPPHost::TryToChangeAudioDriverType()
 #if defined OS_WIN
   if (mState.mAudioDriverType == kDeviceASIO)
     mDAC = std::make_unique<RtAudio>(RtAudio::WINDOWS_ASIO);
+  else if (mState.mAudioDriverType == kDeviceWASAPI)
+    mDAC = std::make_unique<RtAudio>(RtAudio::WINDOWS_WASAPI);
   else if (mState.mAudioDriverType == kDeviceDS)
     mDAC = std::make_unique<RtAudio>(RtAudio::WINDOWS_DS);
 #elif defined OS_MAC

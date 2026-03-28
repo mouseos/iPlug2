@@ -51,14 +51,19 @@ if(NOT TARGET iPlug2::APP)
       ${RTAUDIO_DIR}/include/asiolist.cpp
       ${RTAUDIO_DIR}/include/iasiothiscallresolver.cpp
     )
-    target_compile_definitions(iPlug2::APP INTERFACE 
-      __WINDOWS_DS__ 
-      __WINDOWS_MM__ 
+    target_compile_definitions(iPlug2::APP INTERFACE
+      __WINDOWS_DS__
+      __WINDOWS_MM__
       __WINDOWS_ASIO__
+      __WINDOWS_WASAPI__
     )
-    target_link_libraries(iPlug2::APP INTERFACE 
-      dsound.lib 
+    target_link_libraries(iPlug2::APP INTERFACE
+      dsound.lib
       winmm.lib
+      ksuser.lib
+      mfplat.lib
+      mfuuid.lib
+      wmcodecdspuuid.lib
     )
   elseif(APPLE)
     # Note: OBJCXX language is set on actual target sources in iplug_configure_app()
